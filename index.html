@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karla y Oscar, nuestra boda</title>
+<meta name="claude:search" content="Invitación digital de boda de Karla y Oscar con sobre que se abre, video de los novios en la portada, cuenta regresiva, padrinos, lugares, itinerario, código de vestimenta, mesa de regalos y confirmación por WhatsApp. Estilo editorial y romántico en marfil, verde eucalipto y rosa empolvado, con fotos en el bosque.">
+<!--
+  ============================================================
+  INVITACIÓN DIGITAL · Karla & Oscar
+  Qué reemplazar (busca "REEMPLAZAR" en este archivo):
+   1. Video de portada .......... video/video-novios.mp4
+   2. Música de fondo ............ musica/cancion.mp3
+   3. Fotos ...................... carpeta fotos/
+   4. Fecha de la cuenta regresiva  const FECHA_BODA (al final)
+   5. Enlaces de Google Maps ..... botones "Ver ubicación"
+   6. WhatsApp para confirmar .... const WHATSAPP (al final)
+  Pases por invitado: agrega ?pases=4 al final del enlace.
+  ============================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- Paleta obligatoria ---------- */
+:root{--color-primary:#F6F1E9;--color-secondary:#6E7F6B;--color-accent:#E6B8C2;--color-dark:#4A3C31;color-scheme:light;
+--script:'Great Vibes',cursive;--serif:'Cormorant Garamond',Georgia,serif;
+/* textura sutil de papel algodón */
+--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .23 0 0 0 0 .19 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+.svgi{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em;flex:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-primary) var(--paper);color:var(--color-dark);font:18px/1.6 var(--serif);overflow-x:clip}
+body.bloqueado{overflow:hidden;height:100vh}
+h2{font:400 clamp(44px,9vw,64px)/1.05 var(--script);color:var(--color-dark);margin:0 0 .3em;text-align:center}
+.sec{padding:clamp(64px,12vw,110px) 20px;max-width:1100px;margin:0 auto}
+.lead{text-align:center;max-width:560px;margin:0 auto 40px;font-style:italic;font-size:19px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 26px;border-radius:40px;border:0;background:var(--color-secondary);color:var(--color-primary);font:600 16px var(--serif);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:background .3s,transform .3s}
+.btn:hover{background:#5d6d5a;transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px}
+.divisor{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--color-secondary);margin:0 auto 34px;font-size:22px}
+.divisor::before,.divisor::after{content:"";height:1px;width:70px;background:var(--color-secondary);opacity:.5}
+.aparece{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s ease}
+.aparece.visible{opacity:1;transform:none}
+/* ---------- Animaciones al hacer scroll ---------- */
+[data-a]{opacity:0}
+[data-a][data-a]{transition:opacity .9s ease,transform 1.2s cubic-bezier(.22,1,.36,1),clip-path 1.6s cubic-bezier(.6,0,.3,1),box-shadow 1.2s ease;transition-delay:0s}
+[data-a][data-a].ver{transition-delay:calc(var(--i,0) * 150ms)}
+[data-a][data-a].ver.listo{transition-delay:0s;transition-duration:.9s,.6s,1.6s,.6s}
+[data-a=sube]{transform:translateY(44px)}
+[data-a=escala]{transform:scale(.8)}
+[data-a=izq]{transform:translateX(-60px)}
+[data-a=der]{transform:translateX(60px)}
+[data-a=foto]{transform:translateY(-70px) rotate(calc(var(--r,0deg) - 12deg)) scale(1.15);box-shadow:0 50px 60px -12px rgba(74,60,49,.35)}
+[data-a=escribe]{clip-path:inset(-20% 100% -20% 0);opacity:1}
+[data-a].ver{opacity:1;transform:none}
+[data-a=foto].ver{transform:rotate(var(--r,0deg))}
+[data-a=escribe].ver{clip-path:inset(-20% 0 -20% 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.aparece,[data-a]{opacity:1;transform:none;clip-path:none}}
+</style>
+</head>
+<body class="bloqueado">
+<!-- Iconos (Tabler Icons, licencia MIT) dentro de la página: se ven en cualquier navegador, sin depender de internet -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-caballero" viewBox="0 0 32 58"><circle cx="16" cy="6.5" r="4.5"/><path d="M8 36V19a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v17"/><path d="M13.5 13.5 16 23l2.5-9.5"/><path d="M12.5 27v29M19.5 27v29"/></symbol><symbol id="i-dama" viewBox="0 0 32 58"><circle cx="16" cy="6.5" r="4.5"/><path d="M12 13.5h8l-.5 8.5L26 38H6l6.5-16z"/><path d="M12.5 22h7"/><path d="M13 38v18M19 38v18"/></symbol><symbol id="i-brand-amazon" viewBox="0 0 24 24"><path d="M17 12.5a15.198 15.198 0 0 1 -7.37 1.44a14.62 14.62 0 0 1 -6.63 -2.94" /><path d="M19.5 15c.907 -1.411 1.451 -3.323 1.5 -5c-1.197 -.773 -2.577 -.935 -4 -1" /></symbol><symbol id="i-brand-whatsapp" viewBox="0 0 24 24"><path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" /><path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" /></symbol><symbol id="i-building-church" viewBox="0 0 24 24"><path d="M3 21l18 0" /><path d="M10 21v-4a2 2 0 0 1 4 0v4" /><path d="M10 5l4 0" /><path d="M12 3l0 5" /><path d="M6 21v-7m-2 2l8 -8l8 8m-2 -2v7" /></symbol><symbol id="i-building-store" viewBox="0 0 24 24"><path d="M3 21l18 0" /><path d="M3 7v1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1m0 1a3 3 0 0 0 6 0v-1h-18l2 -4h14l2 4" /><path d="M5 21l0 -10.15" /><path d="M19 21l0 -10.15" /><path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" /></symbol><symbol id="i-candle" viewBox="0 0 24 24"><path d="M9 21h6v-10a1 1 0 0 0 -1 -1h-4a1 1 0 0 0 -1 1z" /><path d="M12 2l1.465 1.638a2 2 0 1 1 -3.015 .099z" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-coins" viewBox="0 0 24 24"><path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z" /><path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4" /><path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z" /><path d="M3 6v10c0 .888 .772 1.45 2 2" /><path d="M3 11c0 .888 .772 1.45 2 2" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></symbol><symbol id="i-flower" viewBox="0 0 24 24"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M12 2a3 3 0 0 1 3 3c0 .562 -.259 1.442 -.776 2.64l-.724 1.36l1.76 -1.893c.499 -.6 .922 -1 1.27 -1.205a2.968 2.968 0 0 1 4.07 1.099a3.011 3.011 0 0 1 -1.09 4.098c-.374 .217 -.99 .396 -1.846 .535l-2.664 .366l2.4 .326c1 .145 1.698 .337 2.11 .576a3.011 3.011 0 0 1 1.09 4.098a2.968 2.968 0 0 1 -4.07 1.098c-.348 -.202 -.771 -.604 -1.27 -1.205l-1.76 -1.893l.724 1.36c.516 1.199 .776 2.079 .776 2.64a3 3 0 0 1 -6 0c0 -.562 .259 -1.442 .776 -2.64l.724 -1.36l-1.76 1.893c-.499 .601 -.922 1 -1.27 1.205a2.968 2.968 0 0 1 -4.07 -1.098a3.011 3.011 0 0 1 1.09 -4.098c.374 -.218 .99 -.396 1.846 -.536l2.664 -.366l-2.4 -.325c-1 -.145 -1.698 -.337 -2.11 -.576a3.011 3.011 0 0 1 -1.09 -4.099a2.968 2.968 0 0 1 4.07 -1.099c.348 .203 .771 .604 1.27 1.205l1.76 1.894c-1 -2.292 -1.5 -3.625 -1.5 -4a3 3 0 0 1 3 -3z" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8m0 1a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1z" /><path d="M12 8l0 13" /><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-glass-champagne" viewBox="0 0 24 24"><path d="M9 21h6" /><path d="M12 16v5" /><path d="M12 5m-4 0a4 2 0 1 0 8 0a4 2 0 1 0 -8 0" /><path d="M8 5c0 6.075 1.79 11 4 11s4 -4.925 4 -11" /></symbol><symbol id="i-glass-cocktail" viewBox="0 0 24 24"><path d="M8 21h8" /><path d="M12 15v6" /><path d="M12 5m-7 0a7 2 0 1 0 14 0a7 2 0 1 0 -14 0" /><path d="M5 5v.388c0 .432 .126 .853 .362 1.206l5 7.509c.633 .951 1.88 1.183 2.785 .517c.191 -.141 .358 -.316 .491 -.517l5 -7.509c.236 -.353 .362 -.774 .362 -1.206v-.388" /></symbol><symbol id="i-hanger" viewBox="0 0 24 24"><path d="M14 6a2 2 0 1 0 -4 0c0 1.667 .67 3 2 4h-.008l7.971 4.428a2 2 0 0 1 1.029 1.749v.823a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-.823a2 2 0 0 1 1.029 -1.749l7.971 -4.428" /></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" /></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.5 7h11" /><path d="M6.5 17h11" /><path d="M6 20v-2a6 6 0 1 1 12 0v2a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1z" /><path d="M6 4v2a6 6 0 1 0 12 0v-2a1 1 0 0 0 -1 -1h-10a1 1 0 0 0 -1 1z" /></symbol><symbol id="i-infinity" viewBox="0 0 24 24"><path d="M9.828 9.172a4 4 0 1 0 0 5.656a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" /></symbol><symbol id="i-info-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10z" /><path d="M3 7l9 6l9 -6" /></symbol><symbol id="i-man" viewBox="0 0 24 24"><path d="M10 16v5" /><path d="M14 16v5" /><path d="M9 9h6l-1 7h-4z" /><path d="M5 11c1.333 -1.333 2.667 -2 4 -2" /><path d="M19 11c-1.333 -1.333 -2.667 -2 -4 -2" /><path d="M12 4m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /></symbol><symbol id="i-map-2" viewBox="0 0 24 24"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" /><path d="M9 4v13" /><path d="M15 7v5.5" /><path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879z" /><path d="M19 18v.01" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" /></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M9 17v-13h10v13" /><path d="M9 8h10" /></symbol><symbol id="i-plant" viewBox="0 0 24 24"><path d="M7 15h10v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-4z" /><path d="M12 9a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3" /><path d="M12 11a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3" /><path d="M12 15l0 -6" /></symbol><symbol id="i-rings" viewBox="0 0 24 24"><path d="M7 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M17 17m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M7 15v-11" /><path d="M17 15v-11" /><path d="M3 4h18" /></symbol><symbol id="i-shopping-bag" viewBox="0 0 24 24"><path d="M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304z" /><path d="M9 11v-5a3 3 0 0 1 6 0v5" /></symbol><symbol id="i-tools-kitchen-2" viewBox="0 0 24 24"><path d="M19 3v12h-5c-.023 -3.681 .184 -7.406 5 -12zm0 12v6h-1v-3m-10 -14v17m-3 -17v3a3 3 0 1 0 6 0v-3" /></symbol><symbol id="i-woman" viewBox="0 0 24 24"><path d="M10 16v5" /><path d="M14 16v5" /><path d="M8 16h8l-2 -7h-4z" /><path d="M5 11c1.667 -1.333 3.333 -2 5 -2" /><path d="M19 11c-1.667 -1.333 -3.333 -2 -5 -2" /><path d="M12 4m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /></symbol></svg>
+
+<!-- ===================== 1. SOBRE DE BIENVENIDA ===================== -->
+
+<style>
+#bienvenida{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:var(--color-primary) var(--paper);transition:opacity 1s;overflow:hidden}
+#bienvenida.fuera{opacity:0;pointer-events:none}
+.escena{display:grid;justify-items:center;text-align:center;color:var(--color-dark)}
+.encabezado{transition:opacity .6s,transform .8s}
+.encabezado small{font:600 13px var(--serif);letter-spacing:.3em;color:var(--color-secondary)}
+.encabezado h2{margin:.05em 0 .45em;font-size:clamp(46px,12vw,72px)}
+.sobre{position:relative;width:min(88vw,460px);aspect-ratio:3/2;cursor:pointer;border:0;padding:0;background:none;perspective:1400px;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.sobre:hover{transform:translateY(-4px)}
+.toca{margin:34px 0 0;font-style:italic;letter-spacing:.12em;color:var(--color-secondary);transition:opacity .5s;animation:respira 2.4s ease-in-out infinite}
+@keyframes respira{50%{opacity:.45}}
+/* capas: trasera · solapa abierta · foto · tarjeta · bolsillo · placa de fecha · flores · solapa cerrada · sello */
+.sobre .trasera{position:absolute;inset:0;border-radius:4px;background:#5f6f5c;box-shadow:0 34px 60px -24px rgba(74,60,49,.55)}
+.sobre .solapa{position:absolute;inset:0 0 auto;height:64%;transform-origin:top;transform-style:preserve-3d;z-index:8;transition:transform 1s cubic-bezier(.5,0,.2,1) .25s,z-index 0s .75s}
+.sobre .solapa i{position:absolute;inset:0;backface-visibility:hidden;clip-path:polygon(0 0,100% 0,100% 24%,53% 97%,50% 100%,47% 97%,0 24%)}
+.sobre .solapa .cara{background:linear-gradient(180deg,#7a8b77,#6E7F6B) ;}
+.sobre .solapa .cara::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:.8}
+/* forro de la solapa: marco verde con rosas y eucalipto por dentro */
+.sobre .solapa .forro{transform:rotateX(180deg);clip-path:polygon(50% 0,53% 3%,100% 76%,100% 100%,0 100%,0 76%,47% 3%);background:linear-gradient(0deg,#6a7b67,#7a8b77)}
+.sobre .solapa .forro::before{content:"";position:absolute;inset:7% 5% 0;clip-path:polygon(50% 0,53% 3%,100% 76%,100% 100%,0 100%,0 76%,47% 3%);background:url(fotos/forro.jpg) center 40%/cover}
+.sobre .solapa .forro::after{content:"";position:absolute;inset:7% 5% 0;clip-path:polygon(50% 0,53% 3%,100% 76%,100% 100%,0 100%,0 76%,47% 3%);background:linear-gradient(180deg,rgba(246,241,233,.08),rgba(74,60,49,.18))}
+.sobre.abierto .solapa{transform:rotateX(180deg);z-index:1}
+.sobre .foto-sobre{position:absolute;left:7%;top:12%;width:43%;aspect-ratio:4/4.4;background:#fff url(video/poster.jpg) center 30%/cover;border:6px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:2;transition:transform 1.4s cubic-bezier(.34,1.25,.64,1) 1s}
+.sobre .carta{position:absolute;right:7%;top:12%;width:41%;height:76%;z-index:3;background:#fffdf8 var(--paper);border-radius:50% 50% 5px 5px/22% 22% 5px 5px;box-shadow:inset 0 0 0 5px #fffdf8,inset 0 0 0 6px var(--color-accent),0 8px 22px rgba(0,0,0,.2);display:grid;align-content:start;justify-items:center;padding-top:15%;color:var(--color-dark);transition:transform 1.4s cubic-bezier(.34,1.25,.64,1) 1.2s}
+.sobre .carta b{font:400 clamp(26px,7.6vw,40px)/1.05 var(--script)}
+.sobre .carta em{font:400 clamp(20px,5vw,28px)/1 var(--script);color:#c98d9b}
+.sobre.abierto .foto-sobre{transform:translateY(-66%) rotate(-5deg)}
+.sobre.abierto .carta{transform:translateY(-74%) rotate(3deg)}
+.sobre .bolsillo{position:absolute;inset:0;z-index:4;filter:drop-shadow(0 -3px 4px rgba(40,30,20,.22));pointer-events:none}
+.sobre .bolsillo i{position:absolute;inset:0;border-radius:4px;clip-path:polygon(0 12%,50% 54%,100% 12%,100% 100%,0 100%);background:linear-gradient(180deg,#76877300,#00000014),linear-gradient(160deg,#7d8e7a,#6a7b67)}
+.sobre .bolsillo i::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:.9}
+.sobre .placa{position:absolute;left:50%;top:50%;translate:-50% 0;width:44%;padding:3.2% 0;z-index:5;background:#55644f;color:var(--color-primary);font:600 clamp(16px,4.4vw,24px) var(--serif);letter-spacing:.08em;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%);opacity:0;transform:scale(.6);transition:opacity .7s 2s,transform .9s cubic-bezier(.34,1.5,.64,1) 2s}
+.sobre .placa::before{content:"";position:absolute;inset:4px;clip-path:inherit;border:1px solid rgba(230,184,194,.9);clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%);background:linear-gradient(90deg,transparent,rgba(230,184,194,.5),transparent) bottom/100% 1px no-repeat,linear-gradient(90deg,transparent,rgba(230,184,194,.5),transparent) top/100% 1px no-repeat}
+.sobre.abierto .placa{opacity:1;transform:none}
+.sobre .flores{position:absolute;z-index:9;pointer-events:none;transform-origin:50% 95%;animation:mecer 5s ease-in-out infinite}
+.sobre .flores img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(74,60,49,.28))}
+.sobre .flores.f1{left:-14%;bottom:-38%;width:38%;rotate:-14deg}
+.sobre .flores.f2{right:-13%;top:-30%;width:30%;rotate:12deg;animation-delay:-2s}
+.sobre.abierto .flores.f2{animation:mecer 5s ease-in-out infinite,florece 1.2s cubic-bezier(.34,1.5,.64,1) 1.9s both}
+.sobre.abierto .flores.f1{animation:mecer 5s ease-in-out infinite,florece 1.2s cubic-bezier(.34,1.5,.64,1) 2.1s both}
+@keyframes mecer{50%{transform:rotate(3deg)}}
+@keyframes florece{0%{scale:1}40%{scale:1.15}100%{scale:1}}
+.sello{position:absolute;left:50%;top:60%;translate:-50% -50%;z-index:10;width:clamp(78px,23vw,108px);height:auto;filter:drop-shadow(0 6px 8px rgba(74,60,49,.35));transition:opacity .35s,transform .45s cubic-bezier(.5,-0.6,.6,1);animation:latido 2.4s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.06)}}
+.sobre.abierto .sello{opacity:0;transform:scale(1.4);animation:none}
+.sobre.abierto{animation:sacudir .5s ease}
+@keyframes sacudir{30%{rotate:-1.2deg}60%{rotate:1deg}}
+#bienvenida.abriendo .encabezado,#bienvenida.abriendo .toca{opacity:0;transform:translateY(-14px);animation:none}
+/* salida: la foto sube fuera del sobre mientras el sobre baja y se desvanece */
+.sobre.saliendo .foto-sobre{transform:translateY(-86%) rotate(0deg) scale(1.05);transition:transform .75s cubic-bezier(.5,0,.2,1);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.sobre.saliendo > :not(.foto-sobre){transition:transform 1s cubic-bezier(.5,0,.75,0) .15s,opacity .8s ease .2s;transform:translateY(90px);opacity:0;animation:none}
+#zoomFoto{position:fixed;z-index:60;background:#fff url(video/poster.jpg) center 30%/cover;border:6px solid #fff;transform:none;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none}
+#zoomFoto.crece{transition:left 1.2s cubic-bezier(.65,0,.25,1),top 1.2s cubic-bezier(.65,0,.25,1),width 1.2s cubic-bezier(.65,0,.25,1),height 1.2s cubic-bezier(.65,0,.25,1),transform 1.2s ease,border-width 1.2s ease,box-shadow 1.2s;transform:none;border-width:0;box-shadow:none}
+#zoomFoto.listo{opacity:0;transition:opacity .8s ease}
+@media(max-width:600px){.sobre{width:78vw}.sobre .flores.f1{left:-11%;width:40%}.sobre .flores.f2{right:-11%;width:32%}}
+@media(max-height:700px){.encabezado h2{font-size:42px}.sobre{width:min(78vw,380px)}}
+</style>
+<section id="bienvenida" aria-label="Sobre de bienvenida">
+  <div class="escena">
+    <div class="encabezado"><small>NOS CASAMOS</small><h2>Karla &amp; Oscar</h2></div>
+    <button class="sobre" id="sobre" aria-label="Abrir invitación">
+      <span class="trasera"></span>
+      <span class="solapa"><i class="cara"></i><i class="forro"></i></span>
+      <!-- La foto que sale del sobre es la primera imagen del video (video/poster.jpg); flores del forro: fotos/forro.jpg -->
+      <span class="foto-sobre"></span>
+      <span class="carta"><b>Karla</b><em>&amp;</em><b>Oscar</b></span>
+      <span class="bolsillo"><i></i></span>
+      <!-- REEMPLAZAR: fecha de la placa -->
+      <span class="placa">12 · 06 · 2027</span>
+      <!-- REEMPLAZAR: flores en fotos/flores-1.png y fotos/flores-2.png -->
+      <span class="flores f1"><img src="fotos/flores-1.png" alt=""></span>
+      <span class="flores f2"><img src="fotos/flores-2.png" alt=""></span>
+      <!-- REEMPLAZAR: sello de cera en fotos/sello.png -->
+      <img class="sello" src="fotos/sello.png" alt="">
+    </button>
+    <p class="toca">Toca para abrir</p>
+  </div>
+</section>
+
+<!-- Botón de música (aparece sólo si hay canción cargada) -->
+<style>
+#musicaBtn{position:fixed;right:18px;bottom:18px;z-index:30;width:50px;height:50px;border-radius:50%;border:0;background:var(--color-secondary);color:var(--color-primary);font-size:18px;cursor:pointer;box-shadow:0 8px 20px rgba(74,60,49,.3);display:none}
+#musicaBtn.listo{display:grid;place-items:center}
+#musicaBtn.sonando{animation:girar 6s linear infinite}@keyframes girar{to{rotate:360deg}}
+</style>
+<!-- REEMPLAZAR: música de fondo (formato MP3) -->
+<audio id="musica" src="musica/cancion.mp3" loop preload="auto"></audio>
+<button id="musicaBtn" aria-label="Reproducir o pausar música"><svg class="svgi" aria-hidden="true"><use href="#i-music"/></svg></button>
+
+<main id="invitacion">
+
+<!-- ===================== PORTADA ===================== -->
+<style>
+.portada{position:relative;min-height:100svh;display:grid;place-items:end center;overflow:hidden;color:var(--color-primary);text-align:center}
+.portada .fondo{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:center 30%;will-change:transform;background:var(--color-dark)}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,60,49,.05) 30%,rgba(74,60,49,.72) 100%),rgba(230,184,194,.08)}
+.portada .texto{position:relative;z-index:1;padding:0 20px clamp(56px,10vh,100px);max-width:760px}
+.portada small{letter-spacing:.3em;font-size:14px}
+.portada h1{font:400 clamp(52px,12vw,104px)/1 var(--script);margin:.15em 0;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.portada h1 span{display:block;font:italic 400 clamp(16px,3vw,20px)/1.5 var(--serif);letter-spacing:.04em;opacity:.95}
+.portada .frase{font-style:italic;font-size:clamp(18px,3.4vw,22px);margin:18px auto;max-width:520px}
+.petalos{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.petalos span{position:absolute;top:-30px;width:12px;height:16px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f6dbe1,var(--color-accent));opacity:.85;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(200deg)}100%{transform:translate(-20px,110vh) rotate(400deg)}}
+.portada .texto>*{animation:entra 1.4s cubic-bezier(.22,1,.36,1) both;animation-play-state:paused}
+.portada .texto>:nth-child(2){animation-delay:.25s}.portada .texto>:nth-child(3){animation-delay:.5s}.portada .texto>:nth-child(4){animation-delay:.75s}
+body:not(.bloqueado) .portada .texto>*{animation-play-state:running}
+@keyframes entra{from{opacity:0;transform:translateY(30px)}}
+.portada .fecha{display:inline-flex;align-items:center;gap:.45em;margin-top:6px;padding:.45em 1.1em;font:600 clamp(24px,6.4vw,40px)/1 var(--serif);letter-spacing:.14em;color:#fffaf3;font-variant-numeric:lining-nums;
+background:rgba(74,60,49,.32);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:4px;
+border-block:1.5px solid var(--color-accent);box-shadow:inset 0 5px 0 -3.5px rgba(230,184,194,.7),inset 0 -5px 0 -3.5px rgba(230,184,194,.7),0 10px 30px rgba(0,0,0,.25);text-shadow:0 2px 12px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.portada .fecha i{font-style:normal;color:var(--color-accent);font-size:1.1em}
+.portada .fecha b{font-weight:600}
+.portada .fecha .mes{font:400 1.25em/1 var(--script);letter-spacing:.02em;color:var(--color-accent);text-transform:none;padding:0 .1em}
+/* destello suave que cruza la fecha */
+.portada .fecha::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:destello 4.5s ease-in-out 2.5s infinite}
+@keyframes destello{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+</style>
+<header class="portada">
+  <!-- REEMPLAZAR: video de portada (MP4). La imagen "poster" se ve mientras carga -->
+  <video class="fondo" id="parallax" src="video/video-novios.mp4" poster="video/poster.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="petalos" id="petalos" aria-hidden="true"></div>
+  <div class="texto">
+    <small>NOS CASAMOS</small>
+    <h1>Karla &amp; Oscar<span>Karla Jiménez Duarte &amp; Oscar Martínez Noble</span></h1>
+    <p class="frase">“Y de pronto, todo lo bonito de la vida tuvo tu nombre.” Queremos compartir contigo el día más especial de nuestras vidas.</p>
+    <!-- REEMPLAZAR: fecha visible -->
+    <span class="fecha" aria-label="12 de junio de 2027"><b>12</b><i>·</i><b>JUNIO</b><i>·</i><b>2027</b></span>
+  </div>
+</header>
+
+<!-- ===================== CUENTA REGRESIVA ===================== -->
+<style>
+.cuenta{display:flex;justify-content:center;align-items:flex-start;gap:clamp(8px,3vw,28px);flex-wrap:wrap}
+.cuenta div{text-align:center;min-width:64px}
+.cuenta b{display:block;font:500 clamp(44px,11vw,76px)/1 var(--serif);color:var(--color-dark)}
+.cuenta small{letter-spacing:.2em;font-size:13px;color:var(--color-secondary)}
+.recuerdos{display:flex;justify-content:center;gap:clamp(10px,4vw,40px);margin-top:56px}
+.polaroid{margin:0;background:#fff;padding:10px 10px 0;width:min(42vw,250px);transform:rotate(var(--r,0deg));box-shadow:0 14px 28px -14px rgba(74,60,49,.45);transition:transform .6s cubic-bezier(.34,1.4,.64,1),box-shadow .6s}
+.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.polaroid figcaption{font:400 clamp(20px,4vw,28px)/2 var(--script);text-align:center;color:var(--color-dark)}
+.polaroid:hover{transform:rotate(0) scale(1.04);box-shadow:0 24px 40px -16px rgba(74,60,49,.5);z-index:1}
+.cuenta i{font:300 clamp(36px,8vw,60px)/1 var(--serif);color:var(--color-accent);font-style:normal}
+@media(max-width:520px){.cuenta{flex-wrap:nowrap;gap:4px}.cuenta div{min-width:0;flex:1}.cuenta i{font-size:28px}.cuenta small{font-size:11px;letter-spacing:.1em}}
+</style>
+<section class="sec aparece" id="cuenta">
+  <h2 data-a="escribe">Falta poco</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-flower"/></svg></div>
+  <div class="cuenta" aria-live="polite" data-escalon>
+    <div data-a="escala"><b id="dias">0</b><small>DÍAS</small></div><i>·</i>
+    <div data-a="escala"><b id="horas">00</b><small>HORAS</small></div><i>·</i>
+    <div data-a="escala"><b id="minutos">00</b><small>MINUTOS</small></div><i>·</i>
+    <div data-a="escala"><b id="segundos">00</b><small>SEGUNDOS</small></div>
+  </div>
+  <div class="recuerdos">
+    <figure class="polaroid" data-a="foto" style="--r:-6deg"><img src="fotos/anillos.jpg" alt="Los novios mostrando sus anillos" loading="lazy"><figcaption>Sí, acepto</figcaption></figure>
+    <figure class="polaroid" data-a="foto" style="--r:5deg;--i:2"><img src="fotos/ramo.jpg" alt="La novia con el ramo frente al novio" loading="lazy"><figcaption>Nuestro día</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================== PADRES Y PADRINOS ===================== -->
+<style>
+.franja{background:#fffaf3 var(--paper);border-block:1px solid rgba(230,184,194,.6)}
+.padres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;text-align:center;margin-bottom:56px}
+.padres h3,.tarjeta h3{font:italic 500 15px var(--serif);letter-spacing:.2em;color:var(--color-secondary);margin:0 0 8px;text-transform:uppercase}
+.padres p{margin:0;font-size:20px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px}
+.tarjeta{background:var(--color-primary);border:1px solid var(--color-accent);border-radius:14px;padding:26px 18px;text-align:center}
+.tarjeta .svgi{color:var(--color-secondary);font-size:30px;margin-bottom:8px;display:inline-block}
+.tarjeta p{margin:0;font-size:19px}
+.tarjeta{transition:transform .5s cubic-bezier(.34,1.4,.64,1),box-shadow .5s}
+.tarjeta:hover{transform:translateY(-6px);box-shadow:0 18px 30px -18px rgba(74,60,49,.4)}
+.tarjeta:hover .svgi{animation:brinco .7s ease}
+@keyframes brinco{40%{transform:translateY(-6px) rotate(-8deg)}70%{transform:translateY(0) rotate(5deg)}}
+.nota{text-align:center;font-size:13px;opacity:.6;margin-top:26px}
+</style>
+<div class="franja">
+<section class="sec aparece" id="padres">
+  <h2 data-a="escribe">Con la bendición de</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-plant"/></svg></div>
+  <!-- REEMPLAZAR: nombres de padres y padrinos -->
+  <div class="padres">
+    <div data-a="izq"><h3>Padres del novio</h3><p>Roberto Martínez Ruiz<br>Elena Noble Castillo</p></div>
+    <div data-a="der"><h3>Padres de la novia</h3><p>Fernando Jiménez Soto<br>Patricia Duarte León</p></div>
+  </div>
+  <h2 data-a="escribe" style="font-size:clamp(38px,7vw,52px)">Nuestros padrinos</h2>
+  <div class="tarjetas" data-escalon>
+    <div class="tarjeta" data-a="sube"><svg class="svgi" aria-hidden="true"><use href="#i-candle"/></svg><h3>Velación</h3><p>Luis Herrera &amp; Ana Morales</p></div>
+    <div class="tarjeta" data-a="sube"><svg class="svgi" aria-hidden="true"><use href="#i-rings"/></svg><h3>Anillos</h3><p>Jorge Vega &amp; Sofía Ramos</p></div>
+    <div class="tarjeta" data-a="sube"><svg class="svgi" aria-hidden="true"><use href="#i-coins"/></svg><h3>Arras</h3><p>Daniel Cruz &amp; Mariana Paz</p></div>
+    <div class="tarjeta" data-a="sube"><svg class="svgi" aria-hidden="true"><use href="#i-infinity"/></svg><h3>Lazo</h3><p>Ricardo Flores &amp; Lucía Gómez</p></div>
+  </div>
+  <p class="nota">Nombres de ejemplo</p>
+</section>
+</div>
+
+<!-- ===================== LUGARES ===================== -->
+<style>
+.lugares{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.lugar{background:#fffaf3;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -26px rgba(74,60,49,.45);text-align:center}
+.lugar .marco{overflow:hidden}
+.lugar img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.lugar:hover img{transform:scale(1.07)}
+.lugar .info{padding:26px 22px 30px}
+.lugar .icono{width:58px;height:58px;margin:-55px auto 12px;border-radius:50%;background:var(--color-primary);border:1px solid var(--color-accent);display:grid;place-items:center;color:var(--color-secondary);font-size:22px;position:relative}
+.lugar h3{font:400 38px/1.1 var(--script);margin:0 0 6px}
+.lugar .hora{font-weight:600;letter-spacing:.18em;color:var(--color-secondary);margin:6px 0}
+.lugar p{margin:0 0 18px}
+</style>
+<section class="sec aparece" id="lugares">
+  <h2 data-a="escribe">Dónde y cuándo</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-map-pin"/></svg></div>
+  <div class="lugares">
+    <article class="lugar" data-a="izq">
+      <div class="marco"><img src="fotos/novia.jpg" alt="Arco de flores en el bosque" loading="lazy"></div>
+      <div class="info">
+        <div class="icono"><svg class="svgi" aria-hidden="true"><use href="#i-building-church"/></svg></div>
+        <h3>Ceremonia religiosa</h3>
+        <p><b>Parroquia de San Francisco de Asís</b><br>Av. Principal 120, Centro, Ciudad</p>
+        <p class="hora">5:00 PM</p>
+        <!-- REEMPLAZAR: enlace de Google Maps de la ceremonia -->
+        <a class="btn" href="https://maps.google.com/?q=Parroquia+San+Francisco+de+Asis" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="#i-map-2"/></svg> Ver ubicación</a>
+      </div>
+    </article>
+    <article class="lugar" data-a="der" style="--i:1">
+      <div class="marco"><img src="fotos/beso.jpg" alt="Los novios bajo el arco de flores" loading="lazy"></div>
+      <div class="info">
+        <div class="icono"><svg class="svgi" aria-hidden="true"><use href="#i-glass-champagne"/></svg></div>
+        <h3>Recepción</h3>
+        <p><b>Jardín Bosque de los Pinos</b><br>Carretera al Bosque km 4, Ciudad</p>
+        <p class="hora">7:00 PM</p>
+        <!-- REEMPLAZAR: enlace de Google Maps de la recepción -->
+        <a class="btn" href="https://maps.google.com/?q=Jardin+Bosque+de+los+Pinos" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="#i-map-2"/></svg> Ver ubicación</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== FOTO A TODO LO ANCHO ===================== -->
+<style>
+.banda{position:relative;height:min(80vh,640px);overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--color-primary)}
+.banda img{position:absolute;inset:-15% 0;width:100%;height:130%;object-fit:cover;will-change:transform}
+.banda::after{content:"";position:absolute;inset:0;background:rgba(74,60,49,.35)}
+.banda p{position:relative;z-index:1;font:400 clamp(40px,9vw,72px)/1.1 var(--script);margin:0 20px;text-shadow:0 2px 16px rgba(0,0,0,.3)}
+</style>
+<section class="banda" aria-label="Foto de los novios">
+  <!-- REEMPLAZAR: foto de la banda en fotos/abrazo.jpg -->
+  <img src="fotos/abrazo.jpg" alt="" class="mueve" loading="lazy">
+  <p data-a="escribe">Para siempre, tú y yo</p>
+</section>
+
+<!-- ===================== ITINERARIO ===================== -->
+<style>
+.linea{position:relative;max-width:560px;margin:0 auto;padding-left:0}
+.linea::before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:1px;background:var(--color-accent);transform:scaleY(0);transform-origin:top;transition:transform 2.2s cubic-bezier(.6,0,.3,1)}
+.linea.dibujada::before{transform:none}
+.momento{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;margin-bottom:26px}
+.momento .ic{width:52px;height:52px;margin:auto;border-radius:50%;background:var(--color-primary);border:1px solid var(--color-accent);display:grid;place-items:center;color:var(--color-secondary);font-size:19px;z-index:1}
+.momento .h{text-align:right;font-weight:600;letter-spacing:.14em;color:var(--color-secondary)}
+.momento .t{font-size:21px}
+.momento:nth-child(even) .h{order:3;text-align:left}.momento:nth-child(even) .t{order:1;text-align:right}.momento:nth-child(even) .ic{order:2}
+</style>
+<div class="franja">
+<section class="sec aparece" id="itinerario">
+  <h2 data-a="escribe">Itinerario</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-hourglass"/></svg></div>
+  <!-- REEMPLAZAR: horarios en la lista ITINERARIO al final del archivo -->
+  <div class="linea" id="linea" data-escalon></div>
+</section>
+</div>
+
+<!-- ===================== GALERÍA ===================== -->
+<style>
+.galeria{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;scrollbar-width:none}
+.galeria::-webkit-scrollbar{display:none}
+.galeria img{flex:0 0 min(72vw,330px);aspect-ratio:3/4;object-fit:cover;border-radius:14px;scroll-snap-align:center}
+.galeria img.ver{transition:transform .6s ease,opacity .9s}.galeria img:hover{transform:scale(1.03)}
+.flechas{display:flex;justify-content:center;gap:14px}
+.flechas button{width:46px;height:46px;border-radius:50%;border:1px solid var(--color-secondary);background:transparent;color:var(--color-secondary);cursor:pointer}
+</style>
+<section class="aparece" id="galeria" style="padding:80px 0">
+  <h2 data-a="escribe">Nuestra historia</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-heart"/></svg></div>
+  <!-- REEMPLAZAR: fotos de la galería en la carpeta fotos/ -->
+  <div class="galeria" id="carrusel" tabindex="0" aria-label="Galería de fotos" data-escalon>
+    <img data-a="escala" src="fotos/anillos.jpg" alt="Los novios mostrando sus anillos" loading="lazy">
+    <img data-a="escala" src="fotos/ramo.jpg" alt="La novia con el ramo frente al novio" loading="lazy">
+    <img data-a="escala" src="fotos/abrazo.jpg" alt="Abrazo de los novios con el ramo" loading="lazy">
+    <img data-a="escala" src="fotos/novia.jpg" alt="La novia bajo el arco de flores" loading="lazy">
+    <img data-a="escala" src="fotos/beso.jpg" alt="Beso bajo el arco" loading="lazy">
+    <img data-a="escala" src="fotos/portada.jpg" alt="Los novios frente al arco" loading="lazy">
+  </div>
+  <div class="flechas"><button id="prev" aria-label="Foto anterior"><svg class="svgi" aria-hidden="true"><use href="#i-chevron-left"/></svg></button><button id="next" aria-label="Foto siguiente"><svg class="svgi" aria-hidden="true"><use href="#i-chevron-right"/></svg></button></div>
+</section>
+
+<!-- ===================== CÓDIGO DE VESTIMENTA ===================== -->
+<style>
+.vestimenta{text-align:center}
+.vestimenta .tipo{font:500 clamp(28px,6vw,38px) var(--serif);letter-spacing:.12em;margin:0 0 26px}
+.figuras{display:flex;justify-content:center;gap:clamp(30px,10vw,80px);margin-bottom:30px}
+.figuras div{color:var(--color-secondary);font-size:15px;letter-spacing:.15em}
+.figuras .figura{display:block;width:40px;height:72px;margin:0 auto 12px;stroke-width:1.5}
+.paleta{display:flex;justify-content:center;gap:12px;margin:14px 0 22px;flex-wrap:wrap}
+.paleta span{width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(74,60,49,.15)}
+.reservado{display:inline-block;border:1px solid var(--color-accent);border-radius:30px;padding:10px 22px;font-style:italic}
+</style>
+<section class="sec aparece vestimenta" id="vestimenta">
+  <h2 data-a="escribe">Código de vestimenta</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-hanger"/></svg></div>
+  <p class="tipo">FORMAL</p>
+  <div class="figuras" data-escalon>
+    <div data-a="sube"><svg class="svgi figura" aria-hidden="true"><use href="#i-caballero"/></svg>CABALLEROS<br><small>Traje oscuro</small></div>
+    <div data-a="sube"><svg class="svgi figura" aria-hidden="true"><use href="#i-dama"/></svg>DAMAS<br><small>Vestido largo</small></div>
+  </div>
+  <p style="margin:0">Paleta sugerida</p>
+  <div class="paleta" aria-label="Colores sugeridos" data-escalon>
+    <span data-a="escala" style="background:#6E7F6B" title="Verde eucalipto"></span><span data-a="escala" style="background:#9BA88F" title="Salvia"></span><span data-a="escala" style="background:#E6B8C2" title="Rosa empolvado"></span><span data-a="escala" style="background:#C9A98E" title="Arena"></span><span data-a="escala" style="background:#4A3C31" title="Corteza"></span>
+  </div>
+  <p class="reservado" data-a="sube"><svg class="svgi" style="color:var(--color-accent)" aria-hidden="true"><use href="#i-info-circle"/></svg> Blanco reservado para la novia</p>
+</section>
+
+<!-- ===================== MESA DE REGALOS ===================== -->
+<style>
+.regalos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-bottom:26px}
+.regalos .tarjeta a{margin-top:16px}
+details.sobres{max-width:560px;margin:0 auto;background:var(--color-primary);border:1px solid var(--color-accent);border-radius:14px;padding:6px 22px}
+details.sobres summary{cursor:pointer;padding:14px 0;font-size:19px;list-style:none;text-align:center}
+details.sobres summary::-webkit-details-marker{display:none}
+details.sobres summary::after{content:" +";color:var(--color-secondary)}details[open].sobres summary::after{content:" –"}
+.banco{padding:4px 0 18px;text-align:center}
+.banco p{margin:4px 0}
+.copiar{background:none;border:1px solid var(--color-secondary);color:var(--color-secondary);border-radius:20px;padding:8px 16px;font:15px var(--serif);cursor:pointer;margin-top:10px;min-height:40px}
+</style>
+<div class="franja">
+<section class="sec aparece" id="regalos">
+  <h2 data-a="escribe">Mesa de regalos</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-gift"/></svg></div>
+  <p class="lead">Tu presencia es nuestro mejor regalo; si deseas tener un detalle con nosotros, aquí algunas opciones.</p>
+  <!-- REEMPLAZAR: números de evento y enlaces de cada tienda -->
+  <div class="regalos" data-escalon>
+    <div class="tarjeta" data-a="sube"><svg class="svgi" aria-hidden="true"><use href="#i-shopping-bag"/></svg><h3>Liverpool</h3><p>Evento: 51234567</p><a class="btn" href="https://mesaderegalos.liverpool.com.mx/" target="_blank" rel="noopener">Ver mesa</a></div>
+    <div class="tarjeta" data-a="sube"><svg class="svgi" aria-hidden="true"><use href="#i-brand-amazon"/></svg><h3>Amazon</h3><p>Lista: Karla y Oscar</p><a class="btn" href="https://www.amazon.com.mx/wedding" target="_blank" rel="noopener">Ver lista</a></div>
+    <div class="tarjeta" data-a="sube"><svg class="svgi" aria-hidden="true"><use href="#i-building-store"/></svg><h3>Palacio de Hierro</h3><p>Evento: 40098765</p><a class="btn" href="https://www.elpalaciodehierro.com/mesa-de-regalos" target="_blank" rel="noopener">Ver mesa</a></div>
+  </div>
+  <details class="sobres" data-a="sube">
+    <summary><svg class="svgi" style="color:var(--color-secondary)" aria-hidden="true"><use href="#i-mail"/></svg> Lluvia de sobres y datos bancarios</summary>
+    <div class="banco">
+      <p>El día del evento habrá un buzón para sobres.</p>
+      <!-- REEMPLAZAR: datos bancarios -->
+      <p><b>Banco:</b> BBVA</p>
+      <p><b>Titular:</b> Karla Jiménez Duarte</p>
+      <p><b>CLABE:</b> <span id="clabe">000 000 0000 0000 0000</span></p>
+      <button class="copiar" id="copiarClabe"><svg class="svgi" aria-hidden="true"><use href="#i-copy"/></svg> Copiar CLABE</button>
+    </div>
+  </details>
+</section>
+</div>
+
+<!-- ===================== PASES Y CONFIRMACIÓN ===================== -->
+<style>
+.pases{max-width:460px;margin:0 auto 40px;text-align:center;background:var(--color-accent);color:var(--color-dark);border-radius:20px;padding:28px 20px;position:relative}
+.pases::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(74,60,49,.35);border-radius:14px;pointer-events:none}
+.pases b{display:block;font:500 64px/1 var(--serif)}
+.pases span{letter-spacing:.2em;font-size:14px}
+form{max-width:560px;margin:0 auto;display:grid;gap:18px}
+label{display:grid;gap:6px;font-size:16px;letter-spacing:.04em}
+input,select,textarea{font:17px var(--serif);color:var(--color-dark);background:#fffdf9;border:1px solid rgba(110,127,107,.45);border-radius:10px;padding:12px 14px;min-height:46px}
+textarea{min-height:100px;resize:vertical}
+.opciones{display:flex;gap:12px;flex-wrap:wrap}
+.opciones label{display:flex;align-items:center;gap:8px;flex:1 1 180px;border:1px solid rgba(110,127,107,.45);border-radius:10px;padding:12px 14px;cursor:pointer;background:#fffdf9}
+.opciones input{min-height:auto;accent-color:var(--color-secondary)}
+form .btn{justify-self:center;font-size:17px}
+#confirmado{display:none;max-width:560px;margin:24px auto 0;text-align:center;border:1px solid var(--color-accent);border-radius:14px;padding:22px}
+#confirmado.mostrar{display:block}
+</style>
+<section class="sec aparece" id="rsvp">
+  <h2 data-a="escribe">Confirma tu asistencia</h2>
+  <div class="divisor" data-a="escala"><svg class="svgi" aria-hidden="true"><use href="#i-mail"/></svg></div>
+  <div class="pases" data-a="escala" id="bloquePases"><span>HEMOS RESERVADO</span><b id="numPases">2</b><span id="txtPases">PASES EN TU HONOR</span></div>
+  <form id="formRsvp" novalidate data-a="sube">
+    <label>Nombre completo<input id="nombre" name="nombre" required autocomplete="name" placeholder="Tu nombre y apellido"></label>
+    <div class="opciones" role="radiogroup" aria-label="¿Asistirás?">
+      <label><input type="radio" name="asiste" id="asisteSi" value="si" checked> Sí, ahí estaré</label>
+      <label><input type="radio" name="asiste" id="asisteNo" value="no"> No podré asistir</label>
+    </div>
+    <label id="campoPases">¿Cuántos pases usarás?<select id="usar" name="usar"></select></label>
+    <label>Mensaje o restricción alimenticia<textarea id="mensaje" name="mensaje" placeholder="Ej. soy vegetariano, o un mensaje para los novios"></textarea></label>
+    <button class="btn" type="submit"><svg class="svgi" aria-hidden="true"><use href="#i-brand-whatsapp"/></svg> Enviar confirmación</button>
+  </form>
+  <div id="confirmado">
+    <p>¡Gracias! Toca el botón para enviar tu confirmación por WhatsApp.</p>
+    <a class="btn" id="linkWa" href="#" target="_blank" rel="noopener"><svg class="svgi" aria-hidden="true"><use href="#i-brand-whatsapp"/></svg> Abrir WhatsApp</a>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<style>
+footer{background:var(--color-dark);color:var(--color-primary);text-align:center;padding:80px 20px 100px}
+footer .ini{font:400 clamp(70px,16vw,120px)/1 var(--script);color:var(--color-accent)}
+footer p{max-width:520px;margin:16px auto;font-style:italic;font-size:19px}
+footer .f{letter-spacing:.3em;font-size:14px;opacity:.85}
+</style>
+<footer>
+  <div class="ini" data-a="escribe">K &amp; O</div>
+  <p>Gracias por ser parte de nuestra historia. Será un honor celebrar este nuevo comienzo a tu lado.</p>
+  <div class="f">12 · 06 · 2027</div>
+</footer>
+</main>
+
+<script>
+{
+/* ============================================================
+   DATOS EDITABLES
+   ============================================================ */
+// REEMPLAZAR: fecha y hora de la boda (año, mes-1, día, hora, minutos)
+const FECHA_BODA = new Date(2027, 5, 12, 17, 0, 0);
+// REEMPLAZAR: WhatsApp de los novios con código de país (52 = México), sin espacios
+const WHATSAPP = '5210000000000';
+// REEMPLAZAR: momentos del itinerario
+const ITINERARIO = [
+  {h:'5:00 PM', t:'Ceremonia religiosa', i:'building-church'},
+  {h:'6:30 PM', t:'Cóctel de bienvenida', i:'glass-cocktail'},
+  {h:'8:00 PM', t:'Cena', i:'tools-kitchen-2'},
+  {h:'9:30 PM', t:'Vals', i:'heart'},
+  {h:'10:00 PM', t:'Fiesta', i:'music'}
+];
+
+const $ = id => document.getElementById(id);
+
+/* ---------- Itinerario ---------- */
+$('linea').innerHTML = ITINERARIO.map(m => `<div class="momento" data-a="sube"><span class="h">${m.h}</span><span class="ic"><svg class="svgi" aria-hidden="true"><use href="#i-${m.i}"/></svg></span><span class="t">${m.t}</span></div>`).join('');
+
+/* ---------- Sobre → invitación ---------- */
+const sobre = $('sobre'), video = $('parallax'), musica = $('musica'), mBtn = $('musicaBtn');
+let abierto = false;
+sobre.addEventListener('click', () => {
+  if (abierto) return; abierto = true;
+  sobre.classList.add('abierto');
+  $('bienvenida').classList.add('abriendo');
+  sonidosSobre();                // papel, sello y campanitas
+  tocarMusica();                 // la música arranca suave y sube al entrar
+  setTimeout(salirDelSobre, 3500);
+});
+
+/* ============================================================
+   SONIDOS SUTILES (se crean aquí mismo, sin archivos extra)
+   ============================================================ */
+let ctx = null, musicaVol = null;
+function audio() {
+  try {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+  } catch (_) { ctx = null; }
+  return ctx;
+}
+let bufRuido = null;
+function ruido() {
+  if (!bufRuido) {
+    bufRuido = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = bufRuido.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const n = ctx.createBufferSource(); n.buffer = bufRuido; return n;
+}
+// roce de papel: ruido filtrado con subida y caída suaves (desde/hasta = barrido del filtro)
+function papel(t, dur, desde, hasta, vol, q = .8) {
+  const n = ruido(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+  f.type = 'bandpass'; f.Q.value = q;
+  f.frequency.setValueAtTime(desde, t); f.frequency.exponentialRampToValueAtTime(hasta, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.08, dur / 3));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  n.connect(f).connect(g).connect(ctx.destination);
+  n.start(t, Math.random()); n.stop(t + dur + .05);
+}
+// campanita suave
+function campana(t, frec, vol, dur = 1.6) {
+  [[1, vol], [2.76, vol * .25], [5.4, vol * .08]].forEach(([m, v]) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = frec * m;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + .01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur / m ** .3);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .1);
+  });
+}
+/* ---------- Instrumentos de boda: arpa, caja musical, campanas y copas de cristal ---------- */
+function tono(t, frec, vol, dur, tipo = 'sine', ataque = .005) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = tipo; o.frequency.value = frec;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + ataque);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .05);
+}
+// cuerda de arpa: punteo cálido que se apaga lento
+function arpa(t, f, vol = .05) {
+  const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+  o.type = 'triangle'; o.frequency.value = f;
+  lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 6, t); lp.frequency.exponentialRampToValueAtTime(f * 1.5, t + 1.2);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .006); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+  o.connect(lp).connect(g).connect(ctx.destination); o.start(t); o.stop(t + 2.3);
+  tono(t, f * 2, vol * .25, 1.2);
+}
+// glissando de arpa (las notas de una escala dulce)
+const ESCALA = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+function glissando(t, desde = 0, hasta = ESCALA.length, paso = .055, vol = .04) {
+  for (let i = desde, k = 0; i < hasta; i++, k++) arpa(t + k * paso, ESCALA[i], vol);
+}
+// caja musical: notas brillantes y delicadas
+function caja(t, f, vol = .035) { tono(t, f, vol, .9); tono(t, f * 4.02, vol * .18, .25); tono(t, f * 2.01, vol * .3, .5); }
+// campana de iglesia: tono profundo con armónicos que vibran
+function campanario(t, f, vol = .05) {
+  [[.5, .5, 3.5], [1, 1, 3], [1.19, .45, 2.2], [1.5, .35, 1.8], [2, .3, 1.5], [2.74, .15, 1], [3.76, .08, .7]]
+    .forEach(([m, v, d]) => tono(t, f * m, vol * v, d, 'sine', .004));
+}
+// copa de cristal ("¡salud!"): tono alto y limpio que vibra un poco
+function copa(t, vol = .03) {
+  tono(t, 2637, vol, 1.6); tono(t, 2641, vol * .8, 1.6); tono(t, 5930, vol * .25, .6); tono(t, 7460, vol * .1, .3);
+}
+// destello: una lluvia rápida de notas de caja musical
+function destello(t, n = 6, vol = .02) {
+  const altas = ESCALA.slice(7);
+  for (let i = 0; i < n; i++) caja(t + i * .07 + Math.random() * .03, altas[Math.floor(Math.random() * altas.length)] * 2, vol);
+}
+
+function sonidosSobre() {
+  if (!audio()) return;
+  const t = ctx.currentTime + .02;
+  copa(t, .035);                                            // el sello se despega con un "tin" de cristal
+  papel(t + .3, .7, 1600, 3200, .018, .7);                  // la solapa se abre (papel muy suave)
+  glissando(t + .35, 0, 9, .07, .035);                      // arpa que sube mientras se abre
+  [1046.5, 1318.5, 1568, 2093].forEach((f, i) => caja(t + 1.05 + i * .16, f, .03)); // salen la foto y la tarjeta: caja musical
+  campanario(t + 2.05, 392, .045);                          // aparece la fecha: campanas de boda (ding‑dong)
+  campanario(t + 2.6, 329.63, .04);
+}
+/* ---------- Efectos al recorrer la invitación ----------
+   Muy bajitos, sólo después de abrir el sobre, y se apagan junto con la música (botón verde) */
+let silencio = false, ultimoEfecto = 0;
+function puedeSonar(espera = 0) {
+  if (silencio || !ctx || ctx.state !== 'running') return false;
+  const ahora = performance.now();
+  if (ahora - ultimoEfecto < espera) return false;
+  ultimoEfecto = ahora; return true;
+}
+let notaTarjeta = 0;
+const MELODIA = [1046.5, 1174.66, 1318.5, 1568, 1760, 1568, 1318.5, 1174.66];
+const efectos = {
+  // una foto cae y se asienta: dos notas de caja musical
+  foto() { if (!puedeSonar(350)) return; const t = ctx.currentTime; caja(t, 1568, .025); caja(t + .12, 2093, .02); },
+  // un título se escribe: destello brillante
+  titulo() { if (!puedeSonar(500)) return; destello(ctx.currentTime, 5, .014); },
+  // tarjetas que entran: cada una toca la siguiente nota de una melodía
+  tarjeta() { if (!puedeSonar(260)) return; caja(ctx.currentTime, MELODIA[notaTarjeta++ % MELODIA.length], .022); },
+  // número que se cuenta: nota de caja musical
+  nota(f = 1568) { if (!puedeSonar(120)) return; caja(ctx.currentTime, f, .022); },
+  // botones: "tin" de copa de cristal
+  toque() { if (silencio || !audio()) return; copa(ctx.currentTime, .018); },
+  // galería: pequeño glissando de arpa
+  pagina() { if (silencio || !audio()) return; glissando(ctx.currentTime, 5, 10, .04, .025); },
+  // confirmación enviada: brindis y campanas de boda
+  listo() { if (silencio || !audio()) return; const t = ctx.currentTime; copa(t, .035); copa(t + .18, .03); campanario(t + .5, 392, .05); campanario(t + 1.05, 329.63, .045); campanario(t + 1.6, 392, .04); }
+};
+function sonidoEntrada() {
+  if (!audio()) return;
+  const t = ctx.currentTime + .02;
+  papel(t, 1.2, 400, 2000, .025, .5);                       // soplo suave mientras crece la foto
+  glissando(t + .1, 3, 13, .06, .04);                       // arpa de boda que sube
+  destello(t + .8, 7, .016);                                // brillos
+  campanario(t + 1.25, 523.25, .03);                        // una campana al llegar a la portada
+  // la música sube poco a poco
+  if (musicaVol) { musicaVol.gain.cancelScheduledValues(t); musicaVol.gain.setValueAtTime(musicaVol.gain.value, t); musicaVol.gain.linearRampToValueAtTime(1, t + 3); }
+}
+
+/* La foto del sobre (primera imagen del video) crece hasta llenar la pantalla
+   y se convierte en el video de la portada */
+function salirDelSobre() {
+  window.scrollTo(0, 0);
+  sonidoEntrada();
+  // 1) la invitación (la foto) termina de salir del sobre y el sobre se retira hacia abajo
+  sobre.classList.add('saliendo');
+  setTimeout(crecerFoto, 750);
+}
+// 2) la foto crece hasta llenar la pantalla y se vuelve la portada
+function crecerFoto() {
+  const foto = document.querySelector('.foto-sobre');
+  const r = foto.getBoundingClientRect();
+  const w = foto.offsetWidth, h = foto.offsetHeight;
+  const z = document.createElement('div');
+  z.id = 'zoomFoto';
+  Object.assign(z.style, {left: (r.left + r.width / 2 - w / 2) + 'px', top: (r.top + r.height / 2 - h / 2) + 'px', width: w + 'px', height: h + 'px'});
+  document.body.appendChild(z);
+  foto.style.visibility = 'hidden';
+  video.currentTime = 0;
+  const v = video.getBoundingClientRect();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    z.classList.add('crece');
+    Object.assign(z.style, {left: v.left + 'px', top: v.top + 'px', width: v.width + 'px', height: v.height + 'px'});
+  }));
+  setTimeout(() => {
+    $('bienvenida').style.transition = 'none';   // la foto ya cubre la pantalla
+    $('bienvenida').classList.add('fuera');
+    document.body.classList.remove('bloqueado');
+    video.play().catch(() => {});
+    z.classList.add('listo');
+    setTimeout(() => z.remove(), 900);
+  }, 1300);
+}
+
+/* ---------- Música ---------- */
+musica.addEventListener('canplay', () => mBtn.classList.add('listo'), {once:true});
+if (musica.readyState >= 3) mBtn.classList.add('listo');
+function tocarMusica() {
+  // la primera vez la música pasa por un control de volumen: empieza bajita durante el sobre
+  if (!musicaVol && audio()) {
+    try {
+      const fuente = ctx.createMediaElementSource(musica);
+      musicaVol = ctx.createGain(); musicaVol.gain.value = abierto && !document.body.classList.contains('bloqueado') ? 1 : .2;
+      fuente.connect(musicaVol).connect(ctx.destination);
+    } catch (_) {}
+  }
+  musica.play().then(() => mBtn.classList.add('sonando', 'listo')).catch(() => {});
+}
+mBtn.addEventListener('click', () => {
+  if (musica.paused) { silencio = false; tocarMusica(); efectos.toque(); }
+  else { efectos.toque(); silencio = true; musica.pause(); mBtn.classList.remove('sonando'); }
+});
+
+/* ---------- Cuenta regresiva ---------- */
+const dos = n => String(n).padStart(2, '0');
+function contar() {
+  let d = Math.max(0, FECHA_BODA - new Date());
+  $('dias').textContent = Math.floor(d / 864e5);
+  $('horas').textContent = dos(Math.floor(d / 36e5) % 24);
+  $('minutos').textContent = dos(Math.floor(d / 6e4) % 60);
+  const s = $('segundos'), nuevo = dos(Math.floor(d / 1e3) % 60);
+  if (s.textContent !== nuevo) {
+    s.textContent = nuevo;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && s.animate)
+      s.animate([{transform:'translateY(-35%)', opacity:0}, {transform:'none', opacity:1}], {duration:450, easing:'cubic-bezier(.22,1,.36,1)'});
+  }
+}
+contar(); setInterval(contar, 1000);
+
+/* ---------- Parallax suave de la portada ---------- */
+const fondo = $('parallax');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y < innerHeight * 1.2) fondo.style.transform = `translateY(${y * 0.25}px)`;
+  }, {passive:true});
+}
+
+/* ---------- Aparición suave al hacer scroll ---------- */
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio >= .15) e.target.classList.add('visible'); else if (!e.isIntersecting) e.target.classList.remove('visible'); }), {threshold:[0, .15]});
+document.querySelectorAll('.aparece').forEach(el => obs.observe(el));
+
+// Cada elemento con data-a entra con su animación; los grupos (data-escalon) van uno tras otro.
+// Al salir por completo de la pantalla se vuelve a esconder, y al regresar aparece otra vez.
+document.querySelectorAll('[data-escalon]').forEach(g => [...g.querySelectorAll(':scope > [data-a]')].forEach((h, i) => h.style.setProperty('--i', i)));
+// los títulos "escritos" están recortados al inicio, así que se vigila a su contenedor
+const vigilado = el => el.dataset.a === 'escribe' ? el.parentElement : el;
+const porVigilar = new Map();
+const obsAnim = new IntersectionObserver(es => es.forEach(e => {
+  const lista = porVigilar.get(e.target) || [];
+  if (e.intersectionRatio >= .2) lista.forEach(revelar);
+  else if (!e.isIntersecting) lista.forEach(ocultar);
+}), {threshold:[0, .2]});
+function revelar(el) {
+  if (el.id === 'linea') { if (!el.classList.contains('dibujada')) efectos.tarjeta(); el.classList.add('dibujada'); return; }
+  if (el.classList.contains('ver')) return;
+  el.classList.add('ver');
+  if (el.id === 'bloquePases') contarPases();
+  const tipo = el.dataset.a;
+  if (tipo === 'foto') setTimeout(() => efectos.foto(), 700 + (parseFloat(el.style.getPropertyValue('--i')) || 0) * 150);
+  else if (tipo === 'escribe') efectos.titulo();
+  else if (el.matches('.tarjeta, .lugar, .momento')) efectos.tarjeta();
+  // al terminar de entrar, los efectos al pasar el dedo/ratón responden al instante
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.add('listo'), 1800 + (parseFloat(el.style.getPropertyValue('--i')) || 0) * 150);
+}
+function ocultar(el) {
+  if (el.id === 'linea') { el.classList.remove('dibujada'); return; }
+  clearTimeout(el._t);
+  el.classList.remove('ver', 'listo');
+  if (el.id === 'bloquePases') pasesContados = false;
+}
+document.querySelectorAll('[data-a], #linea').forEach(el => {
+  const v = vigilado(el);
+  if (!porVigilar.has(v)) { porVigilar.set(v, []); obsAnim.observe(v); }
+  porVigilar.get(v).push(el);
+});
+
+/* ---------- Pétalos en la portada ---------- */
+if (!quieto) $('petalos').innerHTML = Array.from({length: 16}, () =>
+  `<span style="left:${Math.random() * 100}%;animation-duration:${9 + Math.random() * 8}s;animation-delay:-${Math.random() * 15}s;scale:${.6 + Math.random() * .7}"></span>`).join('');
+
+/* ---------- Movimiento de la foto a todo lo ancho ---------- */
+const mueve = document.querySelector('.mueve');
+if (!quieto) addEventListener('scroll', () => {
+  const r = mueve.parentElement.getBoundingClientRect();
+  if (r.bottom > 0 && r.top < innerHeight) mueve.style.transform = `translateY(${(r.top + r.height / 2 - innerHeight / 2) * -0.15}px)`;
+}, {passive:true});
+
+/* ---------- Galería ---------- */
+const car = $('carrusel');
+const mover = dir => car.scrollBy({left: dir * car.querySelector('img').clientWidth, behavior:'smooth'});
+$('prev').addEventListener('click', () => { efectos.pagina(); mover(-1); });
+$('next').addEventListener('click', () => { efectos.pagina(); mover(1); });
+car.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mover(-1); if (e.key === 'ArrowRight') mover(1); });
+
+document.querySelectorAll('a.btn, details.sobres summary').forEach(b => b.addEventListener('click', () => efectos.toque()));
+
+/* ---------- Copiar CLABE ---------- */
+$('copiarClabe').addEventListener('click', e => {
+  efectos.toque();
+  const b = e.currentTarget;
+  navigator.clipboard.writeText($('clabe').textContent.replace(/\s/g, ''))
+    .then(() => b.innerHTML = '<svg class="svgi" aria-hidden="true"><use href="#i-check"/></svg> Copiada')
+    .catch(() => b.textContent = 'Selecciona y copia el número');
+});
+
+/* ---------- Pases desde el enlace (?pases=3) ---------- */
+let pases = parseInt(new URLSearchParams(location.search).get('pases'), 10);
+if (!(pases > 0 && pases < 50)) pases = 2; // valor por defecto
+$('numPases').textContent = pases;
+let pasesContados = false;
+function contarPases() {
+  if (pasesContados) return; pasesContados = true;
+  let n = 0; const el = $('numPases');
+  clearInterval(contarPases.t); el.textContent = 0;
+  contarPases.t = setInterval(() => { el.textContent = ++n; efectos.nota(1046.5 * 2 ** (n / 12 * 2)); if (n >= pases) clearInterval(contarPases.t); }, Math.max(80, 700 / pases));
+}
+$('txtPases').textContent = pases === 1 ? 'PASE EN TU HONOR' : 'PASES EN TU HONOR';
+$('usar').innerHTML = Array.from({length: pases}, (_, i) => `<option value="${i + 1}">${i + 1} ${i ? 'pases' : 'pase'}</option>`).reverse().join('');
+
+const campoPases = $('campoPases');
+document.querySelectorAll('input[name=asiste]').forEach(r => r.addEventListener('change', () => {
+  campoPases.style.display = $('asisteSi').checked ? '' : 'none';
+}));
+
+/* ---------- Confirmación por WhatsApp ---------- */
+$('formRsvp').addEventListener('submit', e => {
+  e.preventDefault();
+  const nombre = $('nombre').value.trim();
+  if (!nombre) { $('nombre').focus(); $('nombre').style.borderColor = '#c58b98'; return; }
+  const si = $('asisteSi').checked;
+  const usar = Math.min(parseInt($('usar').value, 10) || 1, pases);
+  const msg = $('mensaje').value.trim();
+  const texto = [
+    '💌 *Confirmación boda Karla & Oscar*',
+    `Nombre: ${nombre}`,
+    `Asistencia: ${si ? 'Sí asistiré' : 'No podré asistir'}`,
+    si ? `Pases: ${usar} de ${pases}` : '',
+    msg ? `Mensaje: ${msg}` : ''
+  ].filter(Boolean).join('\n');
+  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  $('linkWa').href = url;
+  $('confirmado').classList.add('mostrar');
+  efectos.listo();
+  try { window.open(url, '_blank'); } catch (_) {}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
